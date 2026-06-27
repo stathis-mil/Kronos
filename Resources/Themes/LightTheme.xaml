@@ -1,0 +1,49 @@
+<!--
+    Light theme design tokens. Ίδια keys με το DarkTheme.xaml — ο ThemeManager
+    ανταλλάσσει μόνο αυτό το dictionary στα MergedDictionaries της Application.
+-->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- Backgrounds -->
+    <SolidColorBrush x:Key="BrushBackgroundPrimary"   Color="#f5f6f8"/>
+    <SolidColorBrush x:Key="BrushBackgroundSecondary" Color="#ffffff"/>
+    <SolidColorBrush x:Key="BrushBackgroundTertiary"  Color="#f0f2f5"/>
+    <SolidColorBrush x:Key="BrushSurface"             Color="#ffffff"/>
+    <SolidColorBrush x:Key="BrushSurfaceAlt"          Color="#f8f9fb"/>
+    <SolidColorBrush x:Key="BrushSurfaceHover"        Color="#eef0f4"/>
+    <SolidColorBrush x:Key="BrushSidebarBackground"   Color="#ffffff"/>
+    <SolidColorBrush x:Key="BrushHeaderStart"         Color="#ffffff"/>
+    <SolidColorBrush x:Key="BrushHeaderEnd"           Color="#f7f8fa"/>
+
+    <!-- Borders -->
+    <SolidColorBrush x:Key="BrushBorder"              Color="#e2e5ea"/>
+    <SolidColorBrush x:Key="BrushBorderStrong"        Color="#c7ccd3"/>
+    <SolidColorBrush x:Key="BrushDivider"             Color="#edeff3"/>
+
+    <!-- Text -->
+    <SolidColorBrush x:Key="BrushText"                Color="#1f2937"/>
+    <SolidColorBrush x:Key="BrushTextStrong"          Color="#0b0f17"/>
+    <SolidColorBrush x:Key="BrushTextMuted"           Color="#64748b"/>
+    <SolidColorBrush x:Key="BrushTextSubtle"          Color="#94a3b8"/>
+
+    <!-- Brand / semantic accents (ίδια hues για brand consistency) -->
+    <SolidColorBrush x:Key="BrushAccent"              Color="#e11d48"/>
+    <SolidColorBrush x:Key="BrushAccentHover"         Color="#c91a3a"/>
+    <SolidColorBrush x:Key="BrushSuccess"             Color="#16a34a"/>
+    <SolidColorBrush x:Key="BrushInfo"                Color="#2563eb"/>
+    <SolidColorBrush x:Key="BrushWarning"             Color="#ea580c"/>
+    <SolidColorBrush x:Key="BrushDanger"              Color="#dc2626"/>
+
+    <!-- Inputs -->
+    <SolidColorBrush x:Key="BrushInputBackground"     Color="#ffffff"/>
+    <SolidColorBrush x:Key="BrushInputBorder"         Color="#cbd5e1"/>
+    <SolidColorBrush x:Key="BrushInputText"           Color="#0b0f17"/>
+
+    <!-- DataGrid -->
+    <SolidColorBrush x:Key="BrushGridBackground"      Color="#ffffff"/>
+    <SolidColorBrush x:Key="BrushGridAltRow"          Color="#f8fafc"/>
+    <SolidColorBrush x:Key="BrushGridHeaderBg"        Color="#f1f5f9"/>
+    <SolidColorBrush x:Key="BrushGridRowHover"        Color="#eef2f7"/>
+
+</ResourceDictionary>

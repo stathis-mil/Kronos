@@ -1,0 +1,115 @@
+import { openDatabase } from './database';
+import type {
+  ObligationEntity,
+  ObligationSavePayload,
+  ObligationCreateResult,
+  ObligationMutationResult,
+  ObligationGetResult,
+  ObligationListPayload,
+  ObligationListResult,
+} from '../../shared/ipc';
+
+function n(s: string | undefined): string | null {
+  if (s === undefined) return null;
+  const t = s.trim();
+  return t === '' ? null : t;
+}
+
+function mapRow(r: Record<string, unknown>): ObligationEntity {
+  return {
+    Id: Number(r.Id),
+    ClientId: Number(r.ClientId),
+    Title: String(r.Title),
+    Category: String(r.Category),
+    DueDate: String(r.DueDate),
+    Status: String(r.Status),
+    Notes: r.Notes == null ? null : String(r.Notes),
+    CreatedAt: String(r.CreatedAt),
+  };
+}
+
+function clientExists(db: ReturnType<typeof openDatabase>, clientId: number): boolean {
+  return Boolean(db.prepare('SELECT 1 FROM Clients WHERE Id = ?').get(clientId));
+}
+
+export function obligationsList(payload: ObligationListPayload): ObligationListResult {
+  try {
+    const clientId = Number(payload.clientId);
+    if (!Number.isFinite(clientId) || clientId < 1) {
+      return { ok: false, rows: [], total: 0, error: 'invalid' };
+    }
+    const db = openDatabase();
+    if (!clientExists(db, clientId)) {
+      return { ok: false, rows: [], total: 0, error: 'client_not_found' };
+    }
+
+    const raw = (payload.search ?? '').trim().replace(/%/g, '');
+    const lim = Math.min(Math.max(Number(payload.limit ?? 30) || 30, 1), 200);
+    const off = Math.max(Number(payload.offset ?? 0) || 0, 0);
+
+    if (raw === '') {
+      const total = (
+        db.prepare('SELECT COUNT(*) AS c FROM Obligations WHERE ClientId = ?').get(clientId) as { c: number }
+      ).c;
+      const rows = db
+        .prepare(
+          `SELECT Id, Title, Category, DueDate, Status FROM Obligations
+           WHERE ClientId = ?
+           ORDER BY date(DueDate) ASC, Id ASC
+           LIMIT ? OFFSET ?`
+        )
+        .all(clientId, lim, off) as ObligationListResult['rows'];
+
+      return { ok: true, rows, total };
+    }
+
+    const pattern = `%${raw}%`;
+    const total = (
+      db
+        .prepare(
+          `SELECT COUNT(*) AS c FROM Obligations
+           WHERE ClientId = ?
+             AND (Title LIKE ? OR Category LIKE ? OR IFNULL(Notes,'') LIKE ?)`
+        )
+        .get(clientId, pattern, pattern, pattern) as { c: number }
+    ).c;
+
+    const rows = db
+      .prepare(
+        `SELECT Id, Title, Category, DueDate, Status FROM Obligations
+         WHERE ClientId = ?
+           AND (Title LIKE ? OR Category LIKE ? OR IFNULL(Notes,'') LIKE ?)
+         ORDER BY date(DueDate) ASC, Id ASC
+         LIMIT ? OFFSET ?`
+      )
+      .all(clientId, pattern, pattern, pattern, lim, off) as ObligationListResult['rows'];
+
+    return { ok: true, rows, total };
+  } catch (e) {
+    const msg = e instanceof Error ? e.message : String(e);
+    return { ok: false, rows: [], total: 0, error: msg };
+  }
+}
+
+export function obligationsGet(id: number): ObligationGetResult {
+  try {
+    if (!Number.isFinite(id) || id < 1) {
+      return { ok: false, error: 'invalid' };
+    }
+    const db = openDatabase();
+    const r = db.prepare('SELECT * FROM Obligations WHERE Id = ?').get(id) as Record<string, unknown> | undefined;
+    if (!r) return { ok: false, error: 'not_found' };
+    return { ok: true, obligation: mapRow(r) };
+  } catch (e) {
+    const msg = e instanceof Error ? e.message : String(e);
+    return { ok: false, error: msg };
+  }
+}
+
+export function obligationsCreate(payload: ObligationSavePayload & { ClientId?: number | undefined }): ObligationCreateResult {
+  try {
+    const cid = Number((payload as { clientId?: number }).clientId ?? (payload as Record<string, unknown>).ClientId);
+    const merged = payload as ObligationSavePayload & { ClientId?: number };
+    void merged;
+    // κύριος τρόπος: clientId μέσω main handler (ξεχωριστό πεδίο)
+    void cid;

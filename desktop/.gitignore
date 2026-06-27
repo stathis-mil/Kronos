@@ -1,0 +1,8 @@
+node_modules/
+dist-electron/
+dist/installer/
+web/out/
+web/.next/
+*.log
+.DS_Store
+.env.local

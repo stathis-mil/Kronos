@@ -1,0 +1,10 @@
+<Project>
+  <PropertyGroup>
+    <!-- Κεντρική έκδοση για WPF, tests, CLI — alignment με CI tags v*.*.* -->
+    <Version>1.0.0</Version>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <FileVersion>1.0.0.0</FileVersion>
+    <Product>Kronos</Product>
+    <Company>Kronos</Company>
+  </PropertyGroup>
+</Project>

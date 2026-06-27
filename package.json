@@ -1,0 +1,23 @@
+{
+  "name": "taxsystem-clone-root",
+  "private": true,
+  "description": "Οι εξαρτήσεις της desktop εφαρμογής βρίσκονται σε desktop/. Χρησιμοποίησε npm στο desktop ή τα scripts από εδώ.",
+  "scripts": {
+    "dev": "npm run dev --prefix desktop",
+    "build": "npm run build --prefix desktop",
+    "pack": "npm run pack --prefix desktop",
+    "dist": "npm run dist --prefix desktop",
+    "dist:updates": "npm run dist:updates --prefix desktop",
+    "dist:github": "npm run dist:github --prefix desktop",
+    "updates:serve": "npm run updates:serve --prefix desktop",
+    "verify:update-artifacts": "npm run verify:update-artifacts --prefix desktop",
+    "verify:packaged-app": "npm run verify:packaged-app --prefix desktop",
+    "release:preflight": "npm run release:preflight --prefix desktop",
+    "bump:version": "npm run bump:version --prefix desktop",
+    "e2e:update:preflight": "npm run e2e:update:preflight --prefix desktop",
+    "compile:electron": "npm run compile:electron --prefix desktop",
+    "install:desktop": "npm install --prefix desktop",
+    "typecheck": "npm run typecheck --prefix desktop",
+    "lint": "npm run lint --prefix desktop"
+  }
+}

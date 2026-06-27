@@ -1,0 +1,194 @@
+<Page x:Class="Kronos.Views.Pages.SettingsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Ρυθμίσεις"
+      Background="{DynamicResource BrushBackgroundPrimary}">
+    <ScrollViewer>
+        <StackPanel Margin="30">
+            <TextBlock Text="Ρυθμίσεις"
+                       FontSize="32"
+                       FontWeight="Bold"
+                       Foreground="{DynamicResource BrushAccent}"
+                       Margin="0,0,0,30"/>
+
+            <!-- Appearance -->
+            <Border Background="{DynamicResource BrushBackgroundTertiary}"
+                    BorderBrush="{DynamicResource BrushBorderStrong}"
+                    BorderThickness="1"
+                    CornerRadius="8"
+                    Padding="30"
+                    Margin="0,0,0,20">
+                <StackPanel>
+                    <TextBlock Text="Εμφάνιση"
+                               FontSize="20"
+                               FontWeight="Bold"
+                               Margin="0,0,0,14"/>
+                    <TextBlock Text="Επιλέξτε το θέμα της εφαρμογής. Η επιλογή σας αποθηκεύεται αυτόματα."
+                               Foreground="{DynamicResource BrushTextMuted}"
+                               Margin="0,0,0,14"/>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,15">
+                        <TextBlock Text="Θέμα:" VerticalAlignment="Center" Margin="0,0,15,0" MinWidth="80"/>
+                        <ComboBox ItemsSource="{Binding Themes}"
+                                  SelectedItem="{Binding SelectedTheme}"
+                                  DisplayMemberPath="Label"
+                                  MinWidth="200"/>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="Γλώσσα:" VerticalAlignment="Center" Margin="0,0,15,0" MinWidth="80"/>
+                        <ComboBox ItemsSource="{Binding Languages}"
+                                  SelectedItem="{Binding SelectedLanguage}"
+                                  DisplayMemberPath="Label"
+                                  MinWidth="200"/>
+                    </StackPanel>
+                    <TextBlock Text="Η αλλαγή γλώσσας εφαρμόζεται άμεσα σε όλο το UI (menu, κουμπιά κ.λπ.) χωρίς επανεκκίνηση."
+                               Foreground="{DynamicResource BrushTextMuted}"
+                               FontSize="12"
+                               TextWrapping="Wrap"
+                               Margin="0,10,0,0"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Security & list -->
+            <Border Background="{DynamicResource BrushBackgroundTertiary}"
+                    BorderBrush="{DynamicResource BrushBorderStrong}"
+                    BorderThickness="1"
+                    CornerRadius="8"
+                    Padding="30"
+                    Margin="0,0,0,20">
+                <StackPanel>
+                    <TextBlock Text="Ασφάλεια &amp; λίστες"
+                               FontSize="20"
+                               FontWeight="Bold"
+                               Margin="0,0,0,10"/>
+                    <TextBlock Text="Κλειδίωμα ύστερα από αποτυχημένες συνδέσεις, αδράνεια (όλο το Windows) και μέγεθος σελίδας πελατών."
+                               Foreground="{DynamicResource BrushTextMuted}"
+                               FontSize="12" TextWrapping="Wrap" Margin="0,0,0,14"/>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                        <TextBlock Text="Μάξ αποτυχίες (0=χωρίς lockout):" MinWidth="220" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                        <TextBox Text="{Binding MaxFailedText, UpdateSourceTrigger=PropertyChanged}" Width="80" VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                        <TextBlock Text="Λεπτά lockout μετά το όριο:" MinWidth="220" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                        <TextBox Text="{Binding LockoutMinText, UpdateSourceTrigger=PropertyChanged}" Width="80" VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                        <TextBlock Text="Κλειδίωμα μετά από αδράνεια (λπ., 0=off):" MinWidth="220" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                        <TextBox Text="{Binding IdleLockMinText, UpdateSourceTrigger=PropertyChanged}" Width="80" VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,14">
+                        <TextBlock Text="Πελάτες ανά σελίδα:" MinWidth="220" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                        <TextBox Text="{Binding ClientsPageSizeText, UpdateSourceTrigger=PropertyChanged}" Width="80" VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <Button Content="Αποθήκευση ρυθμίσεων ασφάλειας" Command="{Binding SaveSecurityCommand}"
+                            Style="{StaticResource PrimaryButtonStyle}" HorizontalAlignment="Left" Margin="0,0,0,16"/>
+                    <CheckBox IsChecked="{Binding ExcludeUsersFromJson, Mode=TwoWay}" Content="Εξαίρεση λογαριασμών χρηστών από export JSON (χωρίς password hashes)"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Backup & Restore -->
+            <Border Background="{DynamicResource BrushBackgroundTertiary}"
+                    BorderBrush="{DynamicResource BrushBorderStrong}"
+                    BorderThickness="1"
+                    CornerRadius="8"
+                    Padding="30"
+                    Margin="0,0,0,20">
+                <StackPanel>
+                    <TextBlock Text="Backup &amp; Restore"
+                               FontSize="20"
+                               FontWeight="Bold"
+                               Margin="0,0,0,8"/>
+                    <TextBlock Text="Προσοχή: το export JSON (όταν ΔΕΝ εξαιρούνται οι χρήστες) περιέχει bcrypt hashes. Φυλάξτε το αρχείο όπως password database."
+                              Foreground="{DynamicResource BrushWarning}" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,20"/>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                        <Button Content="Export JSON"
+                                Style="{StaticResource SuccessButtonStyle}"
+                                Margin="0,0,10,0"
+                                Click="ExportJson_Click"/>
+                        <Button Content="Export ZIP"
+                                Style="{StaticResource InfoButtonStyle}"
+                                Margin="0,0,10,0"
+                                Click="ExportZip_Click"/>
+                        <Button Content="Import JSON"
+                                Style="{StaticResource WarningButtonStyle}"
+                                Margin="0,0,10,0"
+                                Click="ImportJson_Click"/>
+                        <Button Content="Import ZIP"
+                                Style="{StaticResource WarningButtonStyle}"
+                                Margin="0,0,10,0"
+                                Click="ImportZip_Click"/>
+                    </StackPanel>
+
+                    <Border Background="{DynamicResource BrushSurface}"
+                            BorderBrush="{DynamicResource BrushBorder}"
+                            BorderThickness="1"
+                            CornerRadius="6"
+                            Padding="18"
+                            Margin="0,20,0,10">
+                        <StackPanel>
+                            <TextBlock Text="Migration από TaxSystem"
+                                       FontSize="18"
+                                       FontWeight="Bold"
+                                       Margin="0,0,0,10"/>
+                            <TextBlock Text="Μεταφορά δεδομένων από τα SQL files στον φάκελο Tax στη νέα βάση δεδομένων."
+                                       Foreground="{DynamicResource BrushTextMuted}"
+                                       FontSize="12"
+                                       TextWrapping="Wrap"
+                                       Margin="0,0,0,15"/>
+                            <StackPanel Orientation="Horizontal">
+                                <Button Content="Ξεκίνηση Migration"
+                                        Style="{StaticResource PrimaryButtonStyle}"
+                                        Margin="0,0,10,0"
+                                        Click="StartMigration_Click"/>
+                                <Button Content="Σύγκριση Πινάκων"
+                                        Style="{StaticResource SecondaryButtonStyle}"
+                                        Margin="0,0,10,0"
+                                        Click="CompareTables_Click"/>
+                                <Button Content="Επισκόπηση Πινάκων"
+                                        Style="{StaticResource SecondaryButtonStyle}"
+                                        Margin="0,0,10,0"
+                                        Click="BrowseTables_Click"/>
+                                <Button Content="Σύγκριση Clients"
+                                        Style="{StaticResource SecondaryButtonStyle}"
+                                        Click="CompareClients_Click"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <TextBlock Text="Αποθηκεύστε τα δεδομένα σας σε JSON ή ZIP για backup."
+                               Foreground="{DynamicResource BrushTextMuted}"
+                               FontSize="12"
+                               TextWrapping="Wrap"/>
+                </StackPanel>
+            </Border>
+
+            <!-- About -->
+            <Border Background="{DynamicResource BrushBackgroundTertiary}"
+                    BorderBrush="{DynamicResource BrushBorderStrong}"
+                    BorderThickness="1"
+                    CornerRadius="8"
+                    Padding="30">
+                <StackPanel>
+                    <TextBlock Text="Πληροφορίες Συστήματος"
+                               FontSize="20"
+                               FontWeight="Bold"
+                               Margin="0,0,0,20"/>
+                    <TextBlock Text="{Binding AppVersionDisplay}"
+                               FontSize="15"
+                               FontWeight="SemiBold"
+                               Foreground="{DynamicResource BrushText}"
+                               Margin="0,0,0,4"/>
+                    <TextBlock Text="«Καμιά προθεσμία δεν σου ξεφεύγει.»"
+                               FontStyle="Italic"
+                               Foreground="{DynamicResource BrushTextMuted}"
+                               Margin="0,0,0,10"/>
+                    <TextBlock Text="C# + WPF + SQLite"
+                               Foreground="{DynamicResource BrushTextMuted}"
+                               Margin="0,0,0,10"/>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

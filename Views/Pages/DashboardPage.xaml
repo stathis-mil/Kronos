@@ -1,0 +1,244 @@
+﻿<Page x:Class="Kronos.Views.Pages.DashboardPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Dashboard"
+      Background="#1a1a1a">
+    <Page.Resources>
+        <Style x:Key="KpiCardStyle" TargetType="Border">
+            <Setter Property="Background" Value="#252525"/>
+            <Setter Property="BorderBrush" Value="#333"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="Padding" Value="22"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Effect">
+                <Setter.Value>
+                    <DropShadowEffect Color="Black" BlurRadius="16" Opacity="0.22" ShadowDepth="3"/>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#2a2a2a"/>
+                    <Setter Property="BorderBrush" Value="#444"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="PanelStyle" TargetType="Border">
+            <Setter Property="Background" Value="#252525"/>
+            <Setter Property="BorderBrush" Value="#333"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="Padding" Value="20"/>
+            <Setter Property="Margin" Value="0,0,0,15"/>
+        </Style>
+    </Page.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto"
+                  HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Margin="30,25,30,30">
+            <Grid Margin="0,0,0,25">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="📈" FontSize="34" Margin="0,0,12,0" VerticalAlignment="Center"/>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="Dashboard"
+                                   FontSize="30"
+                                   FontWeight="Bold"
+                                   Foreground="#e11d48"/>
+                        <TextBlock Text="{Binding LastUpdated}"
+                                   FontSize="12"
+                                   Foreground="#888"/>
+                    </StackPanel>
+                </StackPanel>
+                <Button Grid.Column="1"
+                        Content="🔄 Ανανέωση"
+                        Command="{Binding RefreshCommand}"
+                        Background="#333"
+                        Foreground="White"
+                        BorderThickness="0"
+                        Padding="14,8"
+                        Cursor="Hand"
+                        FontWeight="SemiBold"/>
+            </Grid>
+
+            <!-- KPI row -->
+            <Grid Margin="0,0,0,20">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Border Grid.Column="0" Style="{StaticResource KpiCardStyle}" Margin="0,0,12,0">
+                    <StackPanel>
+                        <TextBlock Text="👥" FontSize="30" HorizontalAlignment="Center" Margin="0,0,0,8"/>
+                        <TextBlock Text="{Binding TotalClients}" FontSize="40" FontWeight="Bold"
+                                   Foreground="#e11d48" HorizontalAlignment="Center"/>
+                        <TextBlock Text="Πελάτες" FontSize="13" Foreground="#bbb"
+                                   HorizontalAlignment="Center" Margin="0,6,0,0"
+                                   FontWeight="SemiBold"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="1" Style="{StaticResource KpiCardStyle}" Margin="0,0,12,0">
+                    <StackPanel>
+                        <TextBlock Text="📋" FontSize="30" HorizontalAlignment="Center" Margin="0,0,0,8"/>
+                        <TextBlock Text="{Binding PendingObligations}" FontSize="40" FontWeight="Bold"
+                                   Foreground="#ff9800" HorizontalAlignment="Center"/>
+                        <TextBlock Text="Εκκρεμείς" FontSize="13" Foreground="#bbb"
+                                   HorizontalAlignment="Center" Margin="0,6,0,0"
+                                   FontWeight="SemiBold"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="2" Style="{StaticResource KpiCardStyle}" Margin="0,0,12,0">
+                    <StackPanel>
+                        <TextBlock Text="⚠️" FontSize="30" HorizontalAlignment="Center" Margin="0,0,0,8"/>
+                        <TextBlock Text="{Binding OverdueObligations}" FontSize="40" FontWeight="Bold"
+                                   Foreground="#ef4444" HorizontalAlignment="Center"/>
+                        <TextBlock Text="Ληξιπρόθεσμες" FontSize="13" Foreground="#bbb"
+                                   HorizontalAlignment="Center" Margin="0,6,0,0"
+                                   FontWeight="SemiBold"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="3" Style="{StaticResource KpiCardStyle}" Margin="0,0,12,0">
+                    <StackPanel>
+                        <TextBlock Text="✅" FontSize="30" HorizontalAlignment="Center" Margin="0,0,0,8"/>
+                        <TextBlock Text="{Binding CompletedObligations}" FontSize="40" FontWeight="Bold"
+                                   Foreground="#4caf50" HorizontalAlignment="Center"/>
+                        <TextBlock Text="Ολοκληρωμένες" FontSize="13" Foreground="#bbb"
+                                   HorizontalAlignment="Center" Margin="0,6,0,0"
+                                   FontWeight="SemiBold"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="4" Style="{StaticResource KpiCardStyle}">
+                    <StackPanel>
+                        <TextBlock Text="📄" FontSize="30" HorizontalAlignment="Center" Margin="0,0,0,8"/>
+                        <TextBlock Text="{Binding TotalDocuments}" FontSize="40" FontWeight="Bold"
+                                   Foreground="#2196f3" HorizontalAlignment="Center"/>
+                        <TextBlock Text="Έγγραφα" FontSize="13" Foreground="#bbb"
+                                   HorizontalAlignment="Center" Margin="0,6,0,0"
+                                   FontWeight="SemiBold"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- Overdue & Upcoming grids -->
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Border Grid.Column="0" Style="{StaticResource PanelStyle}" Margin="0,0,8,15">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                            <TextBlock Text="⚠️" FontSize="20" Margin="0,0,10,0"/>
+                            <TextBlock Text="Ληξιπρόθεσμες υποχρεώσεις"
+                                       FontSize="17" FontWeight="Bold" Foreground="#ef4444"
+                                       VerticalAlignment="Center"/>
+                        </StackPanel>
+                        <DataGrid ItemsSource="{Binding Overdue}"
+                                  AutoGenerateColumns="False"
+                                  IsReadOnly="True"
+                                  HeadersVisibility="Column"
+                                  GridLinesVisibility="Horizontal"
+                                  Background="#1e1e1e"
+                                  Foreground="#eee"
+                                  BorderThickness="0"
+                                  RowBackground="#1e1e1e"
+                                  AlternatingRowBackground="#242424"
+                                  MaxHeight="260">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Τίτλος" Binding="{Binding Title}" Width="*"/>
+                                <DataGridTextColumn Header="Πελάτης" Binding="{Binding Client.Name}" Width="*"/>
+                                <DataGridTextColumn Header="Λήξη" Binding="{Binding DueDate, StringFormat=dd/MM/yyyy}" Width="Auto"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                        <TextBlock Text="Δεν υπάρχουν ληξιπρόθεσμες υποχρεώσεις 🎉"
+                                   Foreground="#888" FontStyle="Italic"
+                                   Margin="0,10,0,0" HorizontalAlignment="Center">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding OverdueObligations}" Value="0">
+                                            <Setter Property="Visibility" Value="Visible"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="1" Style="{StaticResource PanelStyle}" Margin="8,0,0,15">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                            <TextBlock Text="🗓️" FontSize="20" Margin="0,0,10,0"/>
+                            <TextBlock Text="Επόμενες υποχρεώσεις (30 ημέρες)"
+                                       FontSize="17" FontWeight="Bold" Foreground="#ff9800"
+                                       VerticalAlignment="Center"/>
+                        </StackPanel>
+                        <DataGrid ItemsSource="{Binding Upcoming}"
+                                  AutoGenerateColumns="False"
+                                  IsReadOnly="True"
+                                  HeadersVisibility="Column"
+                                  GridLinesVisibility="Horizontal"
+                                  Background="#1e1e1e"
+                                  Foreground="#eee"
+                                  BorderThickness="0"
+                                  RowBackground="#1e1e1e"
+                                  AlternatingRowBackground="#242424"
+                                  MaxHeight="260">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Τίτλος" Binding="{Binding Title}" Width="*"/>
+                                <DataGridTextColumn Header="Πελάτης" Binding="{Binding Client.Name}" Width="*"/>
+                                <DataGridTextColumn Header="Λήξη" Binding="{Binding DueDate, StringFormat=dd/MM/yyyy}" Width="Auto"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- Recent activity -->
+            <Border Style="{StaticResource PanelStyle}">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                        <TextBlock Text="🕓" FontSize="20" Margin="0,0,10,0"/>
+                        <TextBlock Text="Πρόσφατη δραστηριότητα"
+                                   FontSize="17" FontWeight="Bold" Foreground="#2196f3"
+                                   VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <DataGrid ItemsSource="{Binding RecentActivity}"
+                              AutoGenerateColumns="False"
+                              IsReadOnly="True"
+                              HeadersVisibility="Column"
+                              GridLinesVisibility="Horizontal"
+                              Background="#1e1e1e"
+                              Foreground="#eee"
+                              BorderThickness="0"
+                              RowBackground="#1e1e1e"
+                              AlternatingRowBackground="#242424"
+                              MaxHeight="260">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Ημ/νία" Binding="{Binding Timestamp, StringFormat=dd/MM/yyyy HH:mm}" Width="Auto"/>
+                            <DataGridTextColumn Header="Χρήστης" Binding="{Binding Username}" Width="Auto"/>
+                            <DataGridTextColumn Header="Ενέργεια" Binding="{Binding Action}" Width="Auto"/>
+                            <DataGridTextColumn Header="Τύπος" Binding="{Binding EntityType}" Width="Auto"/>
+                            <DataGridTextColumn Header="Λεπτομέρειες" Binding="{Binding Details}" Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

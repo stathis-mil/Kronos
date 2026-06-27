@@ -1,0 +1,53 @@
+# Δημοσίευση σε GitHub / metadata ενημέρωσης (latest.yml)· βλέπε https://electron.build/configuration/publish
+#
+# Ορισμός `publish: ~` (`null`): τοπικά builds χωρίς GitHub repo· αποφεύγει crash του electron-builder
+# (`Cannot read properties of null (reading 'provider')`) όταν λείπει `repository` στο package.json.
+#
+# Για GitHub Releases: αφαίρεσε το `publish: ~` και πρόσθεσε στην κορυφή (ή στο package.json) περίληψη·
+# ή βάλε `publish: [{ provider: github, owner: "…", repo: "…" }]`.
+#
+# Το updater στο runtime χρησιμοποιεί generic URL αν οριστεί η μεταβλητή `KRONOS_UPDATE_BASE_URL`.
+publish: ~
+appId: io.kronos.desktop
+productName: Kronos
+releaseInfo:
+  releaseNotesFile: build/release-notes.md
+directories:
+  output: dist/installer
+  buildResources: build
+asar: true
+asarUnpack:
+  - "**/*.node"
+files:
+  - dist-electron/**/*
+  - web/out/**/*
+  - package.json
+
+extraResources:
+  - from: build/icon.png
+    to: icon.png
+  - from: electron/db/migrations
+    filter:
+      - "*.sql"
+    to: migrations
+
+# Χωρίς υπογραφή· αποφεύγει εξαγωγή winCodeSign (symlinks σε Windows που δεν είναι σε Developer Mode / admin).
+forceCodeSigning: false
+
+win:
+  icon: build/icon.png
+  signDlls: false
+  signAndEditExecutable: false
+  verifyUpdateCodeSignature: false
+  target:
+    - target: nsis
+      arch:
+        - x64
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  differentialPackage: false
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Kronos
+  uninstallDisplayName: Kronos

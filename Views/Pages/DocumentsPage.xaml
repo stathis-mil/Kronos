@@ -1,0 +1,145 @@
+﻿<Page x:Class="Kronos.Views.Pages.DocumentsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:controls="clr-namespace:Kronos.Views.Controls"
+      Title="Έγγραφα"
+      Background="{DynamicResource BrushBackgroundPrimary}">
+    <Grid>
+        <Grid Margin="30">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,25">
+                <TextBlock Text="📄" FontSize="36" Margin="0,0,15,0" VerticalAlignment="Center"/>
+                <TextBlock Text="Έγγραφα" 
+                          FontSize="34" 
+                          FontWeight="Bold" 
+                          Foreground="{DynamicResource BrushAccent}" 
+                          VerticalAlignment="Center"/>
+            </StackPanel>
+
+            <!-- Search and Actions -->
+            <Grid Grid.Row="1" Margin="0,0,0,20">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="200"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <Border Grid.Column="0" Margin="0,0,10,0"
+                        Background="{DynamicResource BrushSurface}"
+                        BorderBrush="{DynamicResource BrushBorder}"
+                        BorderThickness="1"
+                        CornerRadius="6">
+                    <StackPanel Orientation="Horizontal" Margin="12,0">
+                        <TextBlock Text="🔍" FontSize="16" VerticalAlignment="Center" Margin="0,0,10,0"
+                                   Foreground="{DynamicResource BrushTextSubtle}"/>
+                        <TextBox x:Name="SearchTextBox" 
+                                Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
+                                Background="Transparent"
+                                BorderThickness="0"
+                                Foreground="{DynamicResource BrushInputText}"
+                                FontSize="14"
+                                MinWidth="260"
+                                VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Border>
+
+                <ComboBox x:Name="ClientComboBox" 
+                         ItemsSource="{Binding Clients}" 
+                         DisplayMemberPath="Name"
+                         SelectedValuePath="Id"
+                         SelectedValue="{Binding SelectedClientId}"
+                         Margin="0,0,10,0"
+                         Grid.Column="1"/>
+
+                <StackPanel Orientation="Horizontal" Grid.Column="2">
+                    <Button Command="{Binding SearchCommand}"
+                           Style="{StaticResource PrimaryButtonStyle}"
+                           Margin="0,0,8,0">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="🔍" FontSize="16" Margin="0,0,6,0" VerticalAlignment="Center"/>
+                            <TextBlock Text="Αναζήτηση" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                    <Button Command="{Binding UploadCommand}"
+                           Style="{StaticResource SuccessButtonStyle}"
+                           Margin="0,0,8,0">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="📤" FontSize="16" Margin="0,0,6,0" VerticalAlignment="Center"/>
+                            <TextBlock Text="Upload" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                    <Button Command="{Binding OpenCommand}"
+                           Style="{StaticResource InfoButtonStyle}"
+                           Margin="0,0,8,0">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="📂" FontSize="16" Margin="0,0,6,0" VerticalAlignment="Center"/>
+                            <TextBlock Text="Άνοιγμα" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                    <Button Command="{Binding DeleteCommand}"
+                           Style="{StaticResource DangerButtonStyle}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="🗑️" FontSize="16" Margin="0,0,6,0" VerticalAlignment="Center"/>
+                            <TextBlock Text="Διαγραφή" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+            </Grid>
+
+            <!-- Modern Documents Grid με empty-state -->
+            <Border Grid.Row="2" 
+                   Background="{DynamicResource BrushSurface}" 
+                   BorderBrush="{DynamicResource BrushBorder}" 
+                   BorderThickness="1" 
+                   CornerRadius="10"
+                   Padding="1">
+                <Grid>
+                    <DataGrid ItemsSource="{Binding FilteredDocuments}" 
+                             SelectedItem="{Binding SelectedDocument}"
+                             AutoGenerateColumns="False"
+                             HeadersVisibility="Column"
+                             GridLinesVisibility="Horizontal"
+                             BorderThickness="0">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Όνομα Αρχείου" Binding="{Binding FileName}" Width="*" ElementStyle="{StaticResource DataGridTextColumnStyle}"/>
+                            <DataGridTextColumn Header="Πελάτης" Binding="{Binding Client.Name}" Width="*" ElementStyle="{StaticResource DataGridTextColumnStyle}"/>
+                            <DataGridTextColumn Header="Περιγραφή" Binding="{Binding Description}" Width="*" ElementStyle="{StaticResource DataGridTextColumnStyle}"/>
+                            <DataGridTextColumn Header="Ημερομηνία" Binding="{Binding UploadDate, StringFormat=dd/MM/yyyy HH:mm}" Width="150" ElementStyle="{StaticResource DataGridTextColumnStyle}"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center"
+                                IsHitTestVisible="False">
+                        <StackPanel.Style>
+                            <Style TargetType="StackPanel">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding FilteredDocuments.Count}" Value="0">
+                                        <Setter Property="Visibility" Value="Visible"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </StackPanel.Style>
+                        <TextBlock Text="📄" FontSize="48" HorizontalAlignment="Center"
+                                   Foreground="{DynamicResource BrushTextSubtle}"/>
+                        <TextBlock Text="Δεν υπάρχουν έγγραφα"
+                                   FontSize="18" FontWeight="SemiBold" Margin="0,12,0,4"
+                                   HorizontalAlignment="Center"
+                                   Foreground="{DynamicResource BrushText}"/>
+                        <TextBlock Text="Χρησιμοποιήστε το κουμπί Upload για να προσθέσετε νέα έγγραφα."
+                                   HorizontalAlignment="Center"
+                                   Foreground="{DynamicResource BrushTextMuted}"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <controls:LoadingOverlay Message="Μεταφόρτωση εγγράφου..."
+                                 Visibility="{Binding IsBusy, Converter={StaticResource BooleanToVisibilityConverter}}"/>
+    </Grid>
+</Page>

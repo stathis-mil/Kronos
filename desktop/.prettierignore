@@ -1,0 +1,8 @@
+node_modules
+dist
+dist-electron
+dist/installer
+web/.next
+web/out
+coverage
+*.lock
