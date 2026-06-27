@@ -4,5 +4,6 @@
     "outDir": "dist-electron",
     "rootDir": "."
   },
-  "include": ["electron/**/*.ts", "shared/**/*.ts"]
+  "include": ["electron/**/*.ts", "shared/**/*.ts"],
+  "exclude": ["shared/**/*.test.ts", "electron/**/*.test.ts"]
 }
