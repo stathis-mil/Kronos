@@ -1,0 +1,121 @@
+{
+  "brand": {
+    "name": "Kronos"
+  },
+  "app": {
+    "tagline": "Offline-first • SQLite • Electron + React"
+  },
+  "language": {
+    "el": "Ελληνικά",
+    "en": "English"
+  },
+  "system": {
+    "loading": "Loading…",
+    "sectionTitle": "System",
+    "dbLocationLabel": "Database path:",
+    "diagSummary": "System diagnostics (Electron / SQLite)",
+    "healthOnline": "Electron {{electron}}, Node {{node}}, app v{{appVer}}, WAL={{wal}}",
+    "healthIpcError": "IPC error: {{message}}",
+    "noElectronLine1": "This UI is running outside Electron (missing `window.kronos`).",
+    "noElectronInstall": "• Installed app: launch “Kronos” from the Start Menu — don't open standalone HTML.",
+    "noElectronDev": "• Development: run `npm run dev` from `desktop`; the real app window will open.",
+    "userDataFolder": "User data folder:",
+    "migrationsCount": "Migrations in local DB: {{count}}",
+    "logFileLabel": "Log file (electron-log):",
+    "updaterActive": "Updates: updater is active (GitHub Releases or KRONOS_UPDATE_BASE_URL).",
+    "updaterInactive": "Updates: updater is inactive in this build (no app-update / feed metadata)."
+  },
+  "login": {
+    "title": "Sign in",
+    "username": "Username",
+    "password": "Password",
+    "submit": "Continue",
+    "switchLang": "UI language",
+    "demoHint": "admin / admin123 — after first sign-in, change password when prompted.",
+    "requiresElectronTitle": "Electron IPC required",
+    "ipcBridgeMissing": "The app bridge is not available (`window.kronos`).\n\n• If you opened this in **Chrome/Edge** (localhost or 127.0.0.1): close that tab. Sign-in only works in the **Kronos window** started together with Next — not in a separate browser tab.\n• If you run **Next only** without Electron (e.g. `npm run dev -w web`), there will never be a bridge; use **`npm run dev` from the `desktop` folder** (or repo root script that delegates to it) so **both** dev processes start.\n• If you are **already** in the Electron window and still see this: fully quit, run `npm run compile:electron`, then `npm run dev` again. In that window’s DevTools console, try `window.kronos` — if it is `undefined`, check main-process logs (preload should load).",
+    "errors": {
+      "invalid": "Enter username and password.",
+      "locked": "Account is temporarily locked; try later.",
+      "bad_credentials": "Wrong username or password.",
+      "rejected": "Sign-in was denied.",
+      "generic": "Error: {{message}}"
+    }
+  },
+  "ipc": {
+    "session_required": "Your session expired or you are not signed in. Please sign in again."
+  },
+  "changePassword": {
+    "title": "Change password",
+    "user": "User",
+    "mustChangeInfo": "Signed in. You must set a new password before continuing.",
+    "current": "Current password",
+    "new": "New password (at least 8 characters)",
+    "newRepeat": "Repeat new password",
+    "submit": "Save new password",
+    "cancel": "Cancel / Sign out",
+    "mismatch": "New passwords don't match.",
+    "reason_session_required": "You must sign in first.",
+    "reason_username_mismatch": "Signed-in username does not match the change-password form.",
+    "errors": {
+      "invalid": "Fill out all fields.",
+      "weak_password": "New password must be at least 8 characters.",
+      "same_as_old": "New password must differ from the current password.",
+      "bad_credentials": "Current password isn't correct.",
+      "user_not_found": "User not found.",
+      "invalid_payload": "Invalid change-password payload.",
+      "generic": "Password change failed."
+    }
+  },
+  "toolbar": {
+    "subtitle": "Upcoming, clients, obligations, documents; user accounts (admin); full backup; audit (IPC • SQLite)",
+    "logout": "Sign out"
+  },
+  "updates": {
+    "installedLabel": "v{{version}}",
+    "check": "Check for updates",
+    "download": "Download",
+    "installRestart": "Restart to install",
+    "checking": "Checking…",
+    "downloading": "Downloading…",
+    "progress": "{{percent}}%",
+    "upToDate": "Your installed version is up to date ({{version}}).",
+    "available": "New version available: {{latest}} (you have {{current}}).",
+    "notes": "Release notes",
+    "unsupported": "Network updates run in the packaged app — not from dev mode or standalone browser.",
+    "inactive": "The updater isn't active — missing metadata or unsupported build.",
+    "checkFailed": "Update check failed.",
+    "checkFailedDetail": "Error: {{message}}",
+    "downloadFailed": "Download failed.",
+    "noUpdateInfo": "Run “Check for updates” first when a newer version exists.",
+    "downloadDone": "Download finished. Quit and reopen through the installer, or use Restart to install.",
+    "reset": "Clear",
+    "progressAria": "Update download progress",
+    "checkUnexpected": "Unexpected response from the update check.",
+    "downloadUnexpected": "Unexpected response while downloading.",
+    "quitInstallFailed": "Quit-and-install couldn't start.",
+    "quitInstallUnexpected": "Unexpected response while preparing restart to install."
+  },
+  "errors": {
+    "unknown": "Unknown error.",
+    "withCode": "Failed: {{code}}",
+    "failure": "Operation failed.",
+    "failureWithCode": "Failed: {{code}}",
+    "errorWithCode": "Error: {{code}}",
+    "listFailed": "The list couldn't be loaded."
+  },
+  "ui": {
+    "dash": "—",
+    "apply": "Apply",
+    "previous": "Previous",
+    "next": "Next",
+    "save": "Save",
+    "delete": "Delete",
+    "yes": "Yes",
+    "no": "No",
+    "loadingSuffix": "• Loading…",
+    "showingRange": "Showing {{start}}–{{end}} of {{total}}",
+    "processing": "Processing…",
+    "afmParen": "(VAT/TIN {{afm}})"
+  }
+}

@@ -1,0 +1,163 @@
+﻿<Page x:Class="Kronos.Views.Pages.ObligationsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Υποχρεώσεις"
+      Background="{DynamicResource BrushBackgroundPrimary}">
+    <Grid Margin="30">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,25">
+            <TextBlock Text="📋" FontSize="36" Margin="0,0,15,0" VerticalAlignment="Center"/>
+            <TextBlock Text="Υποχρεώσεις" 
+                      FontSize="34" 
+                      FontWeight="Bold" 
+                      Foreground="{DynamicResource BrushAccent}" 
+                      VerticalAlignment="Center"/>
+        </StackPanel>
+
+        <!-- Filters and Actions -->
+        <Grid Grid.Row="1" Margin="0,0,0,20">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="200"/>
+                <ColumnDefinition Width="200"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0" Margin="0,0,10,0"
+                    Background="{DynamicResource BrushSurface}"
+                    BorderBrush="{DynamicResource BrushBorder}"
+                    BorderThickness="1"
+                    CornerRadius="6">
+                <StackPanel Orientation="Horizontal" Margin="12,0">
+                    <TextBlock Text="🔍" FontSize="16" VerticalAlignment="Center" Margin="0,0,10,0"
+                               Foreground="{DynamicResource BrushTextSubtle}"/>
+                    <TextBox x:Name="SearchTextBox" 
+                            Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
+                            Background="Transparent"
+                            BorderThickness="0"
+                            Foreground="{DynamicResource BrushInputText}"
+                            FontSize="14"
+                            MinWidth="260"
+                            VerticalAlignment="Center"/>
+                </StackPanel>
+            </Border>
+
+            <ComboBox x:Name="CategoryComboBox" 
+                     ItemsSource="{Binding Categories}" 
+                     SelectedItem="{Binding SelectedCategory}"
+                     Margin="0,0,10,0"
+                     Grid.Column="1"/>
+
+            <ComboBox x:Name="ClientComboBox" 
+                     ItemsSource="{Binding Clients}" 
+                     DisplayMemberPath="Name"
+                     SelectedValuePath="Id"
+                     SelectedValue="{Binding SelectedClientId}"
+                     Margin="0,0,10,0"
+                     Grid.Column="2"/>
+
+            <StackPanel Orientation="Horizontal" Grid.Column="3">
+                <Button Command="{Binding SearchCommand}"
+                       Style="{StaticResource PrimaryButtonStyle}"
+                       Margin="0,0,8,0">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="🔍" FontSize="16" Margin="0,0,6,0" VerticalAlignment="Center"/>
+                        <TextBlock Text="Αναζήτηση" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+                <Button Command="{Binding AddCommand}"
+                       Style="{StaticResource SuccessButtonStyle}"
+                       Margin="0,0,8,0">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="➕" FontSize="16" Margin="0,0,6,0" VerticalAlignment="Center"/>
+                        <TextBlock Text="Προσθήκη" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+                <Button Command="{Binding EditCommand}"
+                       Style="{StaticResource InfoButtonStyle}"
+                       Margin="0,0,8,0">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="✏️" FontSize="16" Margin="0,0,6,0" VerticalAlignment="Center"/>
+                        <TextBlock Text="Επεξεργασία" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+                <Button Command="{Binding ToggleStatusCommand}"
+                       Style="{StaticResource WarningButtonStyle}"
+                       Margin="0,0,8,0">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="🔄" FontSize="16" Margin="0,0,6,0" VerticalAlignment="Center"/>
+                        <TextBlock Text="Αλλαγή" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+                <Button Command="{Binding DeleteCommand}"
+                       Style="{StaticResource DangerButtonStyle}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="🗑️" FontSize="16" Margin="0,0,6,0" VerticalAlignment="Center"/>
+                        <TextBlock Text="Διαγραφή" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+            </StackPanel>
+        </Grid>
+
+        <!-- Modern Obligations Grid με empty-state -->
+        <Border Grid.Row="2" 
+               Background="{DynamicResource BrushSurface}" 
+               BorderBrush="{DynamicResource BrushBorder}" 
+               BorderThickness="1" 
+               CornerRadius="10"
+               Padding="1">
+            <Grid>
+                <DataGrid ItemsSource="{Binding FilteredObligations}" 
+                         SelectedItem="{Binding SelectedObligation}"
+                         AutoGenerateColumns="False"
+                         HeadersVisibility="Column"
+                         GridLinesVisibility="Horizontal"
+                         BorderThickness="0">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Τίτλος" Binding="{Binding Title}" Width="*" ElementStyle="{StaticResource DataGridTextColumnStyle}"/>
+                        <DataGridTextColumn Header="Πελάτης" Binding="{Binding Client.Name}" Width="*" ElementStyle="{StaticResource DataGridTextColumnStyle}"/>
+                        <DataGridTextColumn Header="Κατηγορία" Binding="{Binding Category}" Width="120" ElementStyle="{StaticResource DataGridTextColumnStyle}"/>
+                        <DataGridTextColumn Header="Ημ. Προθεσμίας" Binding="{Binding DueDate, StringFormat=dd/MM/yyyy}" Width="130" ElementStyle="{StaticResource DataGridTextColumnStyle}"/>
+                        <DataGridTextColumn Header="Κατάσταση" Binding="{Binding Status}" Width="120">
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock" BasedOn="{StaticResource DataGridTextColumnStyle}">
+                                    <Setter Property="Foreground" Value="{Binding Status, Converter={StaticResource StatusToColorConverter}}"/>
+                                    <Setter Property="FontWeight" Value="SemiBold"/>
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
+                    </DataGrid.Columns>
+                </DataGrid>
+
+                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center"
+                            IsHitTestVisible="False">
+                    <StackPanel.Style>
+                        <Style TargetType="StackPanel">
+                            <Setter Property="Visibility" Value="Collapsed"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding FilteredObligations.Count}" Value="0">
+                                    <Setter Property="Visibility" Value="Visible"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </StackPanel.Style>
+                    <TextBlock Text="📋" FontSize="48" HorizontalAlignment="Center"
+                               Foreground="{DynamicResource BrushTextSubtle}"/>
+                    <TextBlock Text="Δεν υπάρχουν υποχρεώσεις"
+                               FontSize="18" FontWeight="SemiBold" Margin="0,12,0,4"
+                               HorizontalAlignment="Center"
+                               Foreground="{DynamicResource BrushText}"/>
+                    <TextBlock Text="Προσθέστε μια νέα υποχρέωση με το κουμπί Προσθήκη."
+                               HorizontalAlignment="Center"
+                               Foreground="{DynamicResource BrushTextMuted}"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</Page>
+

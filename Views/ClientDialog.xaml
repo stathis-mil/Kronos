@@ -1,0 +1,669 @@
+﻿<Window x:Class="Kronos.Views.ClientDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:converters="clr-namespace:Kronos.Converters"
+        Title="{Binding Title}" Height="850" Width="650"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        Background="#1a1a1a">
+    <Window.Resources>
+        <converters:BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
+        <converters:InverseBooleanToVisibilityConverter x:Key="InverseBooleanToVisibilityConverter"/>
+    </Window.Resources>
+    <Grid Margin="30">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,20">
+            <TextBlock Text="👤" FontSize="32" Margin="0,0,12,0" VerticalAlignment="Center"/>
+            <TextBlock Text="{Binding Title}" 
+                      FontSize="24" 
+                      FontWeight="Bold" 
+                      Foreground="#e11d48" 
+                      VerticalAlignment="Center"/>
+        </StackPanel>
+
+        <!-- Form -->
+        <Border Grid.Row="1" 
+               Background="#252525" 
+               CornerRadius="10" 
+               Padding="25"
+               BorderBrush="#333"
+               BorderThickness="1">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <!-- Βασικές Πληροφορίες -->
+                    <TextBlock Text="Βασικές Πληροφορίες" 
+                              Foreground="#e11d48" 
+                              FontSize="16"
+                              FontWeight="Bold"
+                              Margin="0,0,0,15"/>
+
+                    <TextBlock Text="Όνομα *" 
+                              Foreground="#cccccc" 
+                              FontSize="13"
+                              FontWeight="Medium"
+                              Margin="0,0,0,8"/>
+                    <TextBox x:Name="NameTextBox" 
+                            Text="{Binding Client.Name, UpdateSourceTrigger=PropertyChanged}" 
+                            Margin="0,0,0,18"/>
+
+                    <TextBlock Text="ΑΦΜ *" 
+                              Foreground="#cccccc" 
+                              FontSize="13"
+                              FontWeight="Medium"
+                              Margin="0,0,0,8"/>
+                    <TextBox x:Name="AFMTextBox" 
+                            Text="{Binding Client.AFM, UpdateSourceTrigger=PropertyChanged}" 
+                            Margin="0,0,0,18"/>
+
+                    <TextBlock Text="Email" 
+                              Foreground="#cccccc" 
+                              FontSize="13"
+                              FontWeight="Medium"
+                              Margin="0,0,0,8"/>
+                    <TextBox x:Name="EmailTextBox" 
+                            Text="{Binding Client.Email, UpdateSourceTrigger=PropertyChanged}" 
+                            Margin="0,0,0,18"/>
+
+                    <TextBlock Text="ΔΟΥ" 
+                              Foreground="#cccccc" 
+                              FontSize="13"
+                              FontWeight="Medium"
+                              Margin="0,0,0,8"/>
+                    <TextBox x:Name="DOYTextBox" 
+                            Text="{Binding Client.DOY, UpdateSourceTrigger=PropertyChanged}" 
+                            Margin="0,0,0,18"/>
+
+                    <TextBlock Text="Επάγγελμα" 
+                              Foreground="#cccccc" 
+                              FontSize="13"
+                              FontWeight="Medium"
+                              Margin="0,0,0,8"/>
+                    <TextBox x:Name="JobTextBox" 
+                            Text="{Binding Client.Job, UpdateSourceTrigger=PropertyChanged}" 
+                            Margin="0,0,0,18"/>
+
+                    <TextBlock Text="AMKA" 
+                              Foreground="#cccccc" 
+                              FontSize="13"
+                              FontWeight="Medium"
+                              Margin="0,0,0,8"/>
+                    <TextBox x:Name="AMKATextBox" 
+                            Text="{Binding Client.AMKA, UpdateSourceTrigger=PropertyChanged}" 
+                            Margin="0,0,0,18"/>
+
+                    <!-- Τηλέφωνα -->
+                    <TextBlock Text="Τηλέφωνα" 
+                              Foreground="#e11d48" 
+                              FontSize="16"
+                              FontWeight="Bold"
+                              Margin="0,10,0,15"/>
+
+                    <TextBlock Text="Τηλέφωνο 1" 
+                              Foreground="#cccccc" 
+                              FontSize="13"
+                              FontWeight="Medium"
+                              Margin="0,0,0,8"/>
+                    <TextBox x:Name="PhoneTextBox" 
+                            Text="{Binding Client.Phone, UpdateSourceTrigger=PropertyChanged}" 
+                            Margin="0,0,0,18"/>
+
+                    <TextBlock Text="Τηλέφωνο 2" 
+                              Foreground="#cccccc" 
+                              FontSize="13"
+                              FontWeight="Medium"
+                              Margin="0,0,0,8"/>
+                    <TextBox x:Name="Phone2TextBox" 
+                            Text="{Binding Client.Phone2, UpdateSourceTrigger=PropertyChanged}" 
+                            Margin="0,0,0,18"/>
+
+                    <TextBlock Text="Κινητό" 
+                              Foreground="#cccccc" 
+                              FontSize="13"
+                              FontWeight="Medium"
+                              Margin="0,0,0,8"/>
+                    <TextBox x:Name="CellphoneTextBox" 
+                            Text="{Binding Client.Cellphone, UpdateSourceTrigger=PropertyChanged}" 
+                            Margin="0,0,0,18"/>
+
+                    <!-- Διεύθυνση Εργασίας -->
+                    <TextBlock Text="Διεύθυνση Εργασίας" 
+                              Foreground="#e11d48" 
+                              FontSize="16"
+                              FontWeight="Bold"
+                              Margin="0,10,0,15"/>
+
+                    <TextBlock Text="Οδός" 
+                              Foreground="#cccccc" 
+                              FontSize="13"
+                              FontWeight="Medium"
+                              Margin="0,0,0,8"/>
+                    <TextBox x:Name="JobAddressTextBox" 
+                            Text="{Binding Client.JobAddress, UpdateSourceTrigger=PropertyChanged}" 
+                            Margin="0,0,0,18"/>
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="2*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0" Margin="0,0,10,0">
+                            <TextBlock Text="Πόλη" 
+                                      Foreground="#cccccc" 
+                                      FontSize="13"
+                                      FontWeight="Medium"
+                                      Margin="0,0,0,8"/>
+                            <TextBox x:Name="JobCityTextBox" 
+                                    Text="{Binding Client.JobCity, UpdateSourceTrigger=PropertyChanged}" 
+                                    Margin="0,0,0,18"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1">
+                            <TextBlock Text="ΤΚ" 
+                                      Foreground="#cccccc" 
+                                      FontSize="13"
+                                      FontWeight="Medium"
+                                      Margin="0,0,0,8"/>
+                            <TextBox x:Name="JobPostcodeTextBox" 
+                                    Text="{Binding Client.JobPostcode, UpdateSourceTrigger=PropertyChanged}" 
+                                    Margin="0,0,0,18"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- Διεύθυνση Κατοικίας -->
+                    <TextBlock Text="Διεύθυνση Κατοικίας" 
+                              Foreground="#e11d48" 
+                              FontSize="16"
+                              FontWeight="Bold"
+                              Margin="0,10,0,15"/>
+
+                    <TextBlock Text="Οδός" 
+                              Foreground="#cccccc" 
+                              FontSize="13"
+                              FontWeight="Medium"
+                              Margin="0,0,0,8"/>
+                    <TextBox x:Name="HomeAddressTextBox" 
+                            Text="{Binding Client.HomeAddress, UpdateSourceTrigger=PropertyChanged}" 
+                            Margin="0,0,0,18"/>
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="2*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0" Margin="0,0,10,0">
+                            <TextBlock Text="Πόλη" 
+                                      Foreground="#cccccc" 
+                                      FontSize="13"
+                                      FontWeight="Medium"
+                                      Margin="0,0,0,8"/>
+                            <TextBox x:Name="HomeCityTextBox" 
+                                    Text="{Binding Client.HomeCity, UpdateSourceTrigger=PropertyChanged}" 
+                                    Margin="0,0,0,18"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1">
+                            <TextBlock Text="ΤΚ" 
+                                      Foreground="#cccccc" 
+                                      FontSize="13"
+                                      FontWeight="Medium"
+                                      Margin="0,0,0,8"/>
+                            <TextBox x:Name="HomePostcodeTextBox" 
+                                    Text="{Binding Client.HomePostcode, UpdateSourceTrigger=PropertyChanged}" 
+                                    Margin="0,0,0,18"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- Τραπεζικές Πληροφορίες -->
+                    <TextBlock Text="Τραπεζικές Πληροφορίες" 
+                              Foreground="#e11d48" 
+                              FontSize="16"
+                              FontWeight="Bold"
+                              Margin="0,10,0,15"/>
+
+                    <TextBlock Text="Τράπεζα" 
+                              Foreground="#cccccc" 
+                              FontSize="13"
+                              FontWeight="Medium"
+                              Margin="0,0,0,8"/>
+                    <TextBox x:Name="BankTextBox" 
+                            Text="{Binding Client.Bank, UpdateSourceTrigger=PropertyChanged}" 
+                            Margin="0,0,0,18"/>
+
+                    <TextBlock Text="IBAN" 
+                              Foreground="#cccccc" 
+                              FontSize="13"
+                              FontWeight="Medium"
+                              Margin="0,0,0,8"/>
+                    <TextBox x:Name="IBANTextBox" 
+                            Text="{Binding Client.IBAN, UpdateSourceTrigger=PropertyChanged}" 
+                            Margin="0,0,0,18"/>
+
+                    <!-- Ηλεκτρονικές Υπηρεσίες -->
+                    <TextBlock Text="Ηλεκτρονικές Υπηρεσίες" 
+                              Foreground="#e11d48" 
+                              FontSize="16"
+                              FontWeight="Bold"
+                              Margin="0,10,0,15"/>
+
+                    <TextBlock Text="TaxIS" 
+                              Foreground="#cccccc" 
+                              FontSize="13"
+                              FontWeight="Medium"
+                              Margin="0,0,0,8"/>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0" Margin="0,0,5,0">
+                            <TextBlock Text="Username" 
+                                      Foreground="#999" 
+                                      FontSize="11"
+                                      Margin="0,0,0,4"/>
+                            <TextBox Text="{Binding Client.TaxisUsername, UpdateSourceTrigger=PropertyChanged}" 
+                                    Margin="0,0,0,18"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Margin="5,0,0,0">
+                            <TextBlock Text="Password" 
+                                      Foreground="#999" 
+                                      FontSize="11"
+                                      Margin="0,0,0,4"/>
+                            <Grid>
+                                <PasswordBox x:Name="TaxisPasswordBox" 
+                                            PasswordChanged="PasswordBox_PasswordChanged"
+                                            Tag="TaxisPassword"
+                                            Visibility="{Binding ElementName=TaxisShowPasswordCheckBox, Path=IsChecked, Converter={StaticResource InverseBooleanToVisibilityConverter}}"
+                                            Margin="0,0,0,18"/>
+                                <TextBox x:Name="TaxisPasswordTextBox"
+                                        Text="{Binding Client.TaxisPassword, UpdateSourceTrigger=PropertyChanged}"
+                                        Visibility="{Binding ElementName=TaxisShowPasswordCheckBox, Path=IsChecked, Converter={StaticResource BooleanToVisibilityConverter}}"
+                                        Margin="0,0,30,18"/>
+                                <CheckBox x:Name="TaxisShowPasswordCheckBox"
+                                         Content="👁"
+                                         ToolTip="Εμφάνιση/Απόκρυψη κωδικού"
+                                         HorizontalAlignment="Right"
+                                         VerticalAlignment="Center"
+                                         Margin="0,0,5,18"
+                                         Background="Transparent"
+                                         BorderThickness="0"
+                                         Foreground="#999"
+                                         FontSize="14"
+                                         Cursor="Hand"
+                                         Checked="ShowPassword_Checked"
+                                         Unchecked="ShowPassword_Unchecked"/>
+                            </Grid>
+                        </StackPanel>
+                    </Grid>
+
+                    <TextBlock Text="Intrastat" 
+                              Foreground="#cccccc" 
+                              FontSize="13"
+                              FontWeight="Medium"
+                              Margin="0,0,0,8"/>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0" Margin="0,0,5,0">
+                            <TextBlock Text="Username" 
+                                      Foreground="#999" 
+                                      FontSize="11"
+                                      Margin="0,0,0,4"/>
+                            <TextBox Text="{Binding Client.IntrastatUsername, UpdateSourceTrigger=PropertyChanged}" 
+                                    Margin="0,0,0,18"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Margin="5,0,0,0">
+                            <TextBlock Text="Password" 
+                                      Foreground="#999" 
+                                      FontSize="11"
+                                      Margin="0,0,0,4"/>
+                            <Grid>
+                                <PasswordBox x:Name="IntrastatPasswordBox" 
+                                            PasswordChanged="PasswordBox_PasswordChanged"
+                                            Tag="IntrastatPassword"
+                                            Visibility="{Binding ElementName=IntrastatShowPasswordCheckBox, Path=IsChecked, Converter={StaticResource InverseBooleanToVisibilityConverter}}"
+                                            Margin="0,0,0,18"/>
+                                <TextBox x:Name="IntrastatPasswordTextBox"
+                                        Text="{Binding Client.IntrastatPassword, UpdateSourceTrigger=PropertyChanged}"
+                                        TextChanged="PasswordTextBox_TextChanged"
+                                        Tag="IntrastatPassword"
+                                        Visibility="{Binding ElementName=IntrastatShowPasswordCheckBox, Path=IsChecked, Converter={StaticResource BooleanToVisibilityConverter}}"
+                                        Margin="0,0,30,18"/>
+                                <CheckBox x:Name="IntrastatShowPasswordCheckBox"
+                                         Content="👁"
+                                         ToolTip="Εμφάνιση/Απόκρυψη κωδικού"
+                                         HorizontalAlignment="Right"
+                                         VerticalAlignment="Center"
+                                         Margin="0,0,5,18"
+                                         Background="Transparent"
+                                         BorderThickness="0"
+                                         Foreground="#999"
+                                         FontSize="14"
+                                         Cursor="Hand"
+                                         Checked="ShowPassword_Checked"
+                                         Unchecked="ShowPassword_Unchecked"/>
+                            </Grid>
+                        </StackPanel>
+                    </Grid>
+
+                    <TextBlock Text="Εφορία (Estate)" 
+                              Foreground="#cccccc" 
+                              FontSize="13"
+                              FontWeight="Medium"
+                              Margin="0,0,0,8"/>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0" Margin="0,0,5,0">
+                            <TextBlock Text="Username" 
+                                      Foreground="#999" 
+                                      FontSize="11"
+                                      Margin="0,0,0,4"/>
+                            <TextBox Text="{Binding Client.EstateUsername, UpdateSourceTrigger=PropertyChanged}" 
+                                    Margin="0,0,0,18"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Margin="5,0,0,0">
+                            <TextBlock Text="Password" 
+                                      Foreground="#999" 
+                                      FontSize="11"
+                                      Margin="0,0,0,4"/>
+                            <Grid>
+                                <PasswordBox x:Name="EstatePasswordBox" 
+                                            PasswordChanged="PasswordBox_PasswordChanged"
+                                            Tag="EstatePassword"
+                                            Visibility="{Binding ElementName=EstateShowPasswordCheckBox, Path=IsChecked, Converter={StaticResource InverseBooleanToVisibilityConverter}}"
+                                            Margin="0,0,0,18"/>
+                                <TextBox x:Name="EstatePasswordTextBox"
+                                        Text="{Binding Client.EstatePassword, UpdateSourceTrigger=PropertyChanged}"
+                                        TextChanged="PasswordTextBox_TextChanged"
+                                        Tag="EstatePassword"
+                                        Visibility="{Binding ElementName=EstateShowPasswordCheckBox, Path=IsChecked, Converter={StaticResource BooleanToVisibilityConverter}}"
+                                        Margin="0,0,30,18"/>
+                                <CheckBox x:Name="EstateShowPasswordCheckBox"
+                                         Content="👁"
+                                         ToolTip="Εμφάνιση/Απόκρυψη κωδικού"
+                                         HorizontalAlignment="Right"
+                                         VerticalAlignment="Center"
+                                         Margin="0,0,5,18"
+                                         Background="Transparent"
+                                         BorderThickness="0"
+                                         Foreground="#999"
+                                         FontSize="14"
+                                         Cursor="Hand"
+                                         Checked="ShowPassword_Checked"
+                                         Unchecked="ShowPassword_Unchecked"/>
+                            </Grid>
+                        </StackPanel>
+                    </Grid>
+
+                    <TextBlock Text="ΟΑΕΕ" 
+                              Foreground="#cccccc" 
+                              FontSize="13"
+                              FontWeight="Medium"
+                              Margin="0,0,0,8"/>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0" Margin="0,0,5,0">
+                            <TextBlock Text="Username" 
+                                      Foreground="#999" 
+                                      FontSize="11"
+                                      Margin="0,0,0,4"/>
+                            <TextBox Text="{Binding Client.OAEEUsername, UpdateSourceTrigger=PropertyChanged}" 
+                                    Margin="0,0,0,18"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Margin="5,0,0,0">
+                            <TextBlock Text="Password" 
+                                      Foreground="#999" 
+                                      FontSize="11"
+                                      Margin="0,0,0,4"/>
+                            <Grid>
+                                <PasswordBox x:Name="OAEEPasswordBox" 
+                                            PasswordChanged="PasswordBox_PasswordChanged"
+                                            Tag="OAEEPassword"
+                                            Visibility="{Binding ElementName=OAEEShowPasswordCheckBox, Path=IsChecked, Converter={StaticResource InverseBooleanToVisibilityConverter}}"
+                                            Margin="0,0,0,18"/>
+                                <TextBox x:Name="OAEEPasswordTextBox"
+                                        Text="{Binding Client.OAEEPassword, UpdateSourceTrigger=PropertyChanged}"
+                                        TextChanged="PasswordTextBox_TextChanged"
+                                        Tag="OAEEPassword"
+                                        Visibility="{Binding ElementName=OAEEShowPasswordCheckBox, Path=IsChecked, Converter={StaticResource BooleanToVisibilityConverter}}"
+                                        Margin="0,0,30,18"/>
+                                <CheckBox x:Name="OAEEShowPasswordCheckBox"
+                                         Content="👁"
+                                         ToolTip="Εμφάνιση/Απόκρυψη κωδικού"
+                                         HorizontalAlignment="Right"
+                                         VerticalAlignment="Center"
+                                         Margin="0,0,5,18"
+                                         Background="Transparent"
+                                         BorderThickness="0"
+                                         Foreground="#999"
+                                         FontSize="14"
+                                         Cursor="Hand"
+                                         Checked="ShowPassword_Checked"
+                                         Unchecked="ShowPassword_Unchecked"/>
+                            </Grid>
+                        </StackPanel>
+                    </Grid>
+
+                    <TextBlock Text="ΟΑΕΔ" 
+                              Foreground="#cccccc" 
+                              FontSize="13"
+                              FontWeight="Medium"
+                              Margin="0,0,0,8"/>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0" Margin="0,0,5,0">
+                            <TextBlock Text="Username" 
+                                      Foreground="#999" 
+                                      FontSize="11"
+                                      Margin="0,0,0,4"/>
+                            <TextBox Text="{Binding Client.OAEDUsername, UpdateSourceTrigger=PropertyChanged}" 
+                                    Margin="0,0,0,18"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Margin="5,0,0,0">
+                            <TextBlock Text="Password" 
+                                      Foreground="#999" 
+                                      FontSize="11"
+                                      Margin="0,0,0,4"/>
+                            <Grid>
+                                <PasswordBox x:Name="OAEDPasswordBox" 
+                                            PasswordChanged="PasswordBox_PasswordChanged"
+                                            Tag="OAEDPassword"
+                                            Visibility="{Binding ElementName=OAEDShowPasswordCheckBox, Path=IsChecked, Converter={StaticResource InverseBooleanToVisibilityConverter}}"
+                                            Margin="0,0,0,18"/>
+                                <TextBox x:Name="OAEDPasswordTextBox"
+                                        Text="{Binding Client.OAEDPassword, UpdateSourceTrigger=PropertyChanged}"
+                                        TextChanged="PasswordTextBox_TextChanged"
+                                        Tag="OAEDPassword"
+                                        Visibility="{Binding ElementName=OAEDShowPasswordCheckBox, Path=IsChecked, Converter={StaticResource BooleanToVisibilityConverter}}"
+                                        Margin="0,0,30,18"/>
+                                <CheckBox x:Name="OAEDShowPasswordCheckBox"
+                                         Content="👁"
+                                         ToolTip="Εμφάνιση/Απόκρυψη κωδικού"
+                                         HorizontalAlignment="Right"
+                                         VerticalAlignment="Center"
+                                         Margin="0,0,5,18"
+                                         Background="Transparent"
+                                         BorderThickness="0"
+                                         Foreground="#999"
+                                         FontSize="14"
+                                         Cursor="Hand"
+                                         Checked="ShowPassword_Checked"
+                                         Unchecked="ShowPassword_Unchecked"/>
+                            </Grid>
+                        </StackPanel>
+                    </Grid>
+
+                    <TextBlock Text="ΓΕΜΗ" 
+                              Foreground="#cccccc" 
+                              FontSize="13"
+                              FontWeight="Medium"
+                              Margin="0,0,0,8"/>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0" Margin="0,0,5,0">
+                            <TextBlock Text="Username" 
+                                      Foreground="#999" 
+                                      FontSize="11"
+                                      Margin="0,0,0,4"/>
+                            <TextBox Text="{Binding Client.GEMHUsername, UpdateSourceTrigger=PropertyChanged}" 
+                                    Margin="0,0,0,18"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Margin="5,0,0,0">
+                            <TextBlock Text="Password" 
+                                      Foreground="#999" 
+                                      FontSize="11"
+                                      Margin="0,0,0,4"/>
+                            <Grid>
+                                <PasswordBox x:Name="GEMHPasswordBox" 
+                                            PasswordChanged="PasswordBox_PasswordChanged"
+                                            Tag="GEMHPassword"
+                                            Visibility="{Binding ElementName=GEMHShowPasswordCheckBox, Path=IsChecked, Converter={StaticResource InverseBooleanToVisibilityConverter}}"
+                                            Margin="0,0,0,18"/>
+                                <TextBox x:Name="GEMHPasswordTextBox"
+                                        Text="{Binding Client.GEMHPassword, UpdateSourceTrigger=PropertyChanged}"
+                                        TextChanged="PasswordTextBox_TextChanged"
+                                        Tag="GEMHPassword"
+                                        Visibility="{Binding ElementName=GEMHShowPasswordCheckBox, Path=IsChecked, Converter={StaticResource BooleanToVisibilityConverter}}"
+                                        Margin="0,0,30,18"/>
+                                <CheckBox x:Name="GEMHShowPasswordCheckBox"
+                                         Content="👁"
+                                         ToolTip="Εμφάνιση/Απόκρυψη κωδικού"
+                                         HorizontalAlignment="Right"
+                                         VerticalAlignment="Center"
+                                         Margin="0,0,5,18"
+                                         Background="Transparent"
+                                         BorderThickness="0"
+                                         Foreground="#999"
+                                         FontSize="14"
+                                         Cursor="Hand"
+                                         Checked="ShowPassword_Checked"
+                                         Unchecked="ShowPassword_Unchecked"/>
+                            </Grid>
+                        </StackPanel>
+                    </Grid>
+
+                    <TextBlock Text="Cloud Username" 
+                              Foreground="#cccccc" 
+                              FontSize="13"
+                              FontWeight="Medium"
+                              Margin="0,0,0,8"/>
+                    <TextBox x:Name="CloudUsernameTextBox" 
+                            Text="{Binding Client.CloudUsername, UpdateSourceTrigger=PropertyChanged}" 
+                            Margin="0,0,0,18"/>
+
+                    <TextBlock Text="ΚΕΑΟ" 
+                              Foreground="#cccccc" 
+                              FontSize="13"
+                              FontWeight="Medium"
+                              Margin="0,0,0,8"/>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0" Margin="0,0,5,0">
+                            <TextBlock Text="Username" 
+                                      Foreground="#999" 
+                                      FontSize="11"
+                                      Margin="0,0,0,4"/>
+                            <TextBox Text="{Binding Client.KEAOUsername, UpdateSourceTrigger=PropertyChanged}" 
+                                    Margin="0,0,0,18"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Margin="5,0,0,0">
+                            <TextBlock Text="Password" 
+                                      Foreground="#999" 
+                                      FontSize="11"
+                                      Margin="0,0,0,4"/>
+                            <Grid>
+                                <PasswordBox x:Name="KEAOPasswordBox" 
+                                            PasswordChanged="PasswordBox_PasswordChanged"
+                                            Tag="KEAOPassword"
+                                            Visibility="{Binding ElementName=KEAOShowPasswordCheckBox, Path=IsChecked, Converter={StaticResource InverseBooleanToVisibilityConverter}}"
+                                            Margin="0,0,0,18"/>
+                                <TextBox x:Name="KEAOPasswordTextBox"
+                                        Text="{Binding Client.KEAOPassword, UpdateSourceTrigger=PropertyChanged}"
+                                        TextChanged="PasswordTextBox_TextChanged"
+                                        Tag="KEAOPassword"
+                                        Visibility="{Binding ElementName=KEAOShowPasswordCheckBox, Path=IsChecked, Converter={StaticResource BooleanToVisibilityConverter}}"
+                                        Margin="0,0,30,18"/>
+                                <CheckBox x:Name="KEAOShowPasswordCheckBox"
+                                         Content="👁"
+                                         ToolTip="Εμφάνιση/Απόκρυψη κωδικού"
+                                         HorizontalAlignment="Right"
+                                         VerticalAlignment="Center"
+                                         Margin="0,0,5,18"
+                                         Background="Transparent"
+                                         BorderThickness="0"
+                                         Foreground="#999"
+                                         FontSize="14"
+                                         Cursor="Hand"
+                                         Checked="ShowPassword_Checked"
+                                         Unchecked="ShowPassword_Unchecked"/>
+                            </Grid>
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- Σημειώσεις -->
+                    <TextBlock Text="Σημειώσεις" 
+                              Foreground="#e11d48" 
+                              FontSize="16"
+                              FontWeight="Bold"
+                              Margin="0,10,0,15"/>
+
+                    <TextBox x:Name="NotesTextBox" 
+                            Text="{Binding Client.Notes, UpdateSourceTrigger=PropertyChanged}" 
+                            TextWrapping="Wrap" 
+                            AcceptsReturn="True" 
+                            Height="90" 
+                            Margin="0,0,0,15"/>
+
+                    <TextBlock x:Name="ErrorMessageTextBlock" 
+                              Text="{Binding ErrorMessage}" 
+                              Foreground="#e11d48" 
+                              FontSize="12"
+                              TextWrapping="Wrap"
+                              Visibility="{Binding ErrorMessage, Converter={StaticResource StringToVisibilityConverter}}"/>
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+
+        <!-- Buttons -->
+        <StackPanel Grid.Row="2" 
+                   Orientation="Horizontal" 
+                   HorizontalAlignment="Right" 
+                   Margin="0,20,0,0">
+            <Button Content="Ακύρωση" 
+                   Click="CancelButton_Click" 
+                   Background="#555" 
+                   Foreground="White" 
+                   BorderThickness="0" 
+                   Padding="25,10" 
+                   Margin="0,0,10,0"
+                   Cursor="Hand"/>
+            <Button Content="Αποθήκευση" 
+                   Click="SaveButton_Click" 
+                   Background="#e11d48" 
+                   Foreground="White" 
+                   BorderThickness="0" 
+                   Padding="25,10"
+                   Cursor="Hand"/>
+        </StackPanel>
+    </Grid>
+</Window>

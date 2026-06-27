@@ -1,0 +1,34 @@
+# https://docs.github.com/en/code-security/dependabot/dependabot-version-updates
+version: 2
+updates:
+  - package-ecosystem: nuget
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 8
+    groups:
+      test-and-coverage:
+        patterns:
+          - "xunit*"
+          - "Microsoft.NET.Test.Sdk"
+          - "coverlet*"
+      flaui:
+        patterns:
+          - "FlaUI*"
+      moq:
+        patterns:
+          - "Moq"
+      microsoft-owned:
+        patterns:
+          - "Microsoft.*"
+
+  - package-ecosystem: npm
+    directory: /desktop
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 6
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly

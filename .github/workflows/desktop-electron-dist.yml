@@ -1,0 +1,85 @@
+# Πλήρες NSIS + (προαιρετικά) δημοσίευση σε GitHub Releases για electron-updater (latest.yml).
+# Βαρύτερο από το electron-builder --dir που τρέχει στο κύριο CI (`desktop`: `npm run ci`).
+name: Desktop Electron NSIS
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'electron-v*'
+
+permissions:
+  contents: write
+
+jobs:
+  nsis:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: desktop
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Έλεγχος semver και publish mode
+        shell: bash
+        run: |
+          PUBLISH=never
+          SEMVER=""
+          if [[ "${GITHUB_REF}" == refs/tags/electron-v* ]]; then
+            SEMVER="${GITHUB_REF#refs/tags/electron-v}"
+            if [[ ! "${SEMVER}" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+              echo "::error title=Μη έγκυρο tag::Χρησιμοποιήστε electron-vMAJOR.MINOR.PATCH (π.χ. electron-v0.1.5)"
+              exit 1
+            fi
+            PUBLISH=always
+          fi
+          echo "SEMVER=${SEMVER}" >> "${GITHUB_ENV}"
+          echo "PUBLISH=${PUBLISH}" >> "${GITHUB_ENV}"
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: desktop/package-lock.json
+
+      - name: npm ci
+        run: npm ci
+
+      - name: Build web + Electron χωρίς NSIS
+        run: npm run build
+
+      - name: NSIS (+ GitHub Releases μόνο για tag electron-v*)
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          ARGS=(--win nsis --publish "${PUBLISH}")
+          # Το electron-builder.yml έχει publish: ~ για τοπικά builds (χωρίς crash χωρίς repository).
+          # Στο CI περνάμε ρητά GitHub publish ώστε να παράγονται latest.yml / app-update.yml
+          # και (με tag electron-v*) να δημοσιεύεται Release.
+          ARGS+=(-c.publish.provider=github)
+          ARGS+=(-c.publish.owner="${{ github.repository_owner }}")
+          ARGS+=(-c.publish.repo="${{ github.event.repository.name }}")
+          if [[ -n "${SEMVER}" ]]; then
+            ARGS+=(-c.extraMetadata.version="${SEMVER}")
+          fi
+          npx electron-builder "${ARGS[@]}"
+
+      - name: Έλεγχος latest.yml / installer artifacts
+        run: node scripts/verify-update-artifacts.cjs
+
+      - name: Έλεγχος win-unpacked (icon, exe)
+        run: node scripts/verify-packaged-app.cjs
+
+      - name: Ανέβασμα artifacts στο workflow
+        uses: actions/upload-artifact@v4
+        with:
+          name: kronos-desktop-nsis-${{ github.ref_name }}-${{ github.run_number }}
+          path: |
+            desktop/dist/installer/*.exe
+            desktop/dist/installer/*.yml
+            desktop/dist/installer/*.blockmap

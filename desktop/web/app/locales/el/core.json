@@ -1,0 +1,121 @@
+{
+  "brand": {
+    "name": "Kronos"
+  },
+  "app": {
+    "tagline": "Offline-first • SQLite • Electron + React"
+  },
+  "language": {
+    "el": "Ελληνικά",
+    "en": "English"
+  },
+  "system": {
+    "loading": "Φορτώνει…",
+    "sectionTitle": "Σύστημα",
+    "dbLocationLabel": "Τοποθεσία DB:",
+    "diagSummary": "Διαγνωστικά συστήματος (Electron / SQLite)",
+    "healthOnline": "Electron {{electron}}, Node {{node}}, εφαρμογή v{{appVer}}, WAL={{wal}}",
+    "healthIpcError": "Σφάλμα IPC: {{message}}",
+    "noElectronLine1": "Η διεπαφή τρέχει χωρίς το πρόσημο του Electron (δεν υπάρχει `window.kronos`).",
+    "noElectronInstall": "• Εγκατάσταση: χρησιμοποιήστε το «Kronos» από το Μενού Έναρξης — όχι διπλό κλικ σε HTML.",
+    "noElectronDev": "• Ανάπτυξη: `npm run dev` από το `desktop` και ανοίγει το παράθυρο της εφαρμογής.",
+    "userDataFolder": "Φάκελος userData:",
+    "migrationsCount": "Migrations στην τοπική βάση: {{count}}",
+    "logFileLabel": "Αρχείο καταγραφής (electron-log):",
+    "updaterActive": "Ενημερώσεις: ο μηχανισμός είναι ενεργός (GitHub Releases ή KRONOS_UPDATE_BASE_URL).",
+    "updaterInactive": "Ενημερώσεις: ο μηχανισμός δεν είναι ενεργός σε αυτό το build (χωρίς app-update / feed)."
+  },
+  "login": {
+    "title": "Σύνδεση",
+    "username": "Χρήστης",
+    "password": "Κωδικός",
+    "submit": "Είσοδος",
+    "switchLang": "Γλώσσα UI",
+    "demoHint": "admin / admin123 — μετά το πρώτο login αλλάζετε κωδικό όταν το ζητήσει η εφαρμογή.",
+    "requiresElectronTitle": "Απαιτείται Electron με IPC",
+    "ipcBridgeMissing": "Δεν εντοπίστηκε το API της εφαρμογής στο `window.kronos`.\n\n• Αν ανοίξατε το link σε **Chrome/Edge** (localhost ή 127.0.0.1): κλείστε τον. Η σύνδεση λειτουργεί **μόνο** στο παράθυρο Kronos που ανοίγει μαζί με το Next — όχι σε ξεχωριστό tab.\n• Αν τρέχετε **μόνο** το Next χωρίς Electron (π.χ. `npm run dev -w web`), δεν υπάρχει ποτέ bridge· τρέξτε **`npm run dev` από το φάκελο `desktop`** (ή `npm run dev` από ρίζα repo που το καλεί) ώστε να ξεκινήσουν **και** τα δύο.\n• Αν **ήδη** είστε στο παράθυρο του Electron και εμφανίζεται αυτό: κλείστε πλήρως την εφαρμογή, `npm run compile:electron` και ξανά `npm run dev`. Στο DevTools του παραθύρου Kronos, κονσόλα: `window.kronos` — αν είναι `undefined`, δείτε τα logs του main (πρέπει να φορτώνεται το preload).",
+    "errors": {
+      "invalid": "Συμπληρώστε χρήστη και κωδικό.",
+      "locked": "Ο λογαριασμός είναι κλειδωμένος προσωρινά. Δοκιμάστε αργότερα.",
+      "bad_credentials": "Λάθος χρήστης ή κωδικός.",
+      "rejected": "Η σύνδεση απορρίφθηκε.",
+      "generic": "Σφάλμα: {{message}}"
+    }
+  },
+  "ipc": {
+    "session_required": "Η συνεδρία έληξε ή δεν υπήρξε σύνδεση. Συνδεθείτε ξανά."
+  },
+  "changePassword": {
+    "title": "Αλλαγή κωδικού",
+    "user": "Χρήστης",
+    "mustChangeInfo": "Συνδεθήκατε. Απαιτείται νέος κωδικός πριν συνεχίσετε.",
+    "current": "Τωρινός κωδικός",
+    "new": "Νέος κωδικός (τουλάχιστον 8 χαρακτήρες)",
+    "newRepeat": "Επανάληψη νέου κωδικού",
+    "submit": "Αποθήκευση νέου κωδικού",
+    "cancel": "Ακύρωση / Έξοδος",
+    "mismatch": "Οι δύο νέοι κωδικοί δεν ταιριάζουν.",
+    "reason_session_required": "Απαιτείται πρώτα σύνδεση.",
+    "reason_username_mismatch": "Ασυμφωνία χρήστη συνεδρίας με τη φόρμα αλλαγής κωδικού.",
+    "errors": {
+      "invalid": "Συμπληρώστε όλα τα πεδία.",
+      "weak_password": "Ο νέος κωδικός πρέπει να έχει τουλάχιστον 8 χαρακτήρες.",
+      "same_as_old": "Ο νέος κωδικός πρέπει να διαφέρει από τον τωρινό.",
+      "bad_credentials": "Ο τωρινός κωδικός δεν είναι σωστός.",
+      "user_not_found": "Ο χρήστης δεν βρέθηκε.",
+      "invalid_payload": "Μη έγκυρο αίτημα αλλαγής κωδικού.",
+      "generic": "Η αλλαγή κωδικού απέτυχε."
+    }
+  },
+  "toolbar": {
+    "subtitle": "Πίνακας προσεχών, πελάτες, υποχρεώσεις, έγγραφα· λογαριασμοί (admin)· πλήρες backup· audit (IPC • SQLite)",
+    "logout": "Αποσύνδεση"
+  },
+  "updates": {
+    "installedLabel": "v{{version}}",
+    "check": "Έλεγχος ενημερώσεων",
+    "download": "Λήψη",
+    "installRestart": "Επανεκκίνηση με εγκατάσταση",
+    "checking": "Έλεγχος…",
+    "downloading": "Λήψη…",
+    "progress": "{{percent}}%",
+    "upToDate": "Έκδοση εγκατεστημένης εφαρμογής: {{version}} — δεν βρέθηκε νεότερη.",
+    "available": "Νέα έκδοση: {{latest}} (τρέχουσα: {{current}}).",
+    "notes": "Σημειώσεις έκδοσης",
+    "unsupported": "Οι ενημερώσεις από το δίκτυο λειτουργούν στην εγκατεστημένη εφαρμογή· όχι στο dev ή σε απλό browser.",
+    "inactive": "Ο μηχανισμός ενημέρωσης δεν είναι ενεργός (έλλειψη ρύθμισης ή δεν υπάρχει app-update στο build).",
+    "checkFailed": "Ο έλεγχος απέτυχε.",
+    "checkFailedDetail": "Σφάλμα: {{message}}",
+    "downloadFailed": "Η λήψη απέτυχε.",
+    "noUpdateInfo": "Κάντε πρώτα «Έλεγχος ενημερώσεις» και επιβεβαιώστε ότι υπάρχει νεότερη έκδοση.",
+    "downloadDone": "Η λήψη ολοκληρώθηκε. Κλείστε και ανοίξτε ξανά την εφαρμογή μέσω του εγκαταστάτη ή πατήστε «Επανεκκίνηση».",
+    "reset": "Καθαρισμός",
+    "progressAria": "Πρόοδος λήψης ενημέρωσης",
+    "checkUnexpected": "Μη αναγνωρίσιμη απάντηση από τον έλεγχο ενημερώσεων.",
+    "downloadUnexpected": "Μη αναγνωρίσιμη απάντηση από τη λήψη ενημέρωσης.",
+    "quitInstallFailed": "Αποτυχία εκκίνησης εγκατάστασης μετά από έξοδο.",
+    "quitInstallUnexpected": "Μη αναγνωρίσιμη απάντηση κατά την εγκατάσταση μετά από επανεκκίνηση."
+  },
+  "errors": {
+    "unknown": "Άγνωστο σφάλμα.",
+    "withCode": "Αποτυχία: {{code}}",
+    "failure": "Αποτυχία.",
+    "failureWithCode": "Αποτυχία: {{code}}",
+    "errorWithCode": "Σφάλμα: {{code}}",
+    "listFailed": "Η λίστα δεν φορτώθηκε."
+  },
+  "ui": {
+    "dash": "—",
+    "apply": "Εφαρμογή",
+    "previous": "Προηγούμενο",
+    "next": "Επόμενο",
+    "save": "Αποθήκευση",
+    "delete": "Διαγραφή",
+    "yes": "Ναι",
+    "no": "Όχι",
+    "loadingSuffix": "• Φόρτωση…",
+    "showingRange": "Εμφάνιση {{start}}-{{end}} από {{total}}",
+    "processing": "Γίνεται επεξεργασία…",
+    "afmParen": "(ΑΦΜ {{afm}})"
+  }
+}

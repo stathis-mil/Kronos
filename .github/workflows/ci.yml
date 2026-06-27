@@ -1,0 +1,345 @@
+# Build, unit tests, npm/desktop (Electron), FlaUI E2E, preview publish (main), release (tags), CLI/Docker.
+# Dependabot: .github/dependabot.yml (NuGet, npm/desktop, GitHub Actions)
+name: CI
+
+on:
+  push:
+    branches: [main, master, develop]
+    tags: ['v*.*.*']
+  pull_request:
+    branches: [main, master, develop]
+  workflow_dispatch:
+
+jobs:
+  build-test:
+    name: Build & Test
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            9.0.x
+          cache: true
+          cache-dependency-path: |
+            Kronos.slnx
+            **/*.csproj
+
+      - name: Restore dependencies
+        run: dotnet restore "Kronos.slnx"
+
+      - name: Build (Release)
+        run: dotnet build "Kronos.slnx" --configuration Release --no-restore
+
+      - name: Verify dotnet format (οδηγός — non-blocking)
+        continue-on-error: true
+        run: dotnet format "Kronos.slnx" --verify-no-changes --no-restore
+
+      - name: NuGet — known vulnerabilities (non-blocking, audit feed)
+        continue-on-error: true
+        run: |
+          dotnet list "Kronos.csproj" package --vulnerable --include-transitive
+          dotnet list "tests/Kronos.Tests/Kronos.Tests.csproj" package --vulnerable --include-transitive
+
+      - name: Run unit tests (Kronos.Tests μόνο — E2E στο job e2e-ui)
+        run: >
+          dotnet test "tests/Kronos.Tests/Kronos.Tests.csproj"
+          --configuration Release
+          --no-build
+          --logger "trx;LogFileName=test_results.trx"
+          --logger "console;verbosity=normal"
+          --collect:"XPlat Code Coverage"
+          --results-directory TestResults
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: TestResults/**/*.trx
+          retention-days: 14
+
+      - name: Upload coverage reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage
+          path: TestResults/**/coverage.cobertura.xml
+          retention-days: 14
+
+  desktop-ci:
+    name: Desktop (Electron + UI)
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: desktop
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: desktop/package-lock.json
+
+      - name: npm ci και ποιότητα (lint + tests + build)
+        run: |
+          npm ci
+          npm run ci
+
+  e2e-ui:
+    name: E2E UI (FlaUI)
+    needs: build-test
+    if: success()
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 9.0.x
+          cache: true
+          cache-dependency-path: |
+            Kronos.slnx
+            **/*.csproj
+
+      - name: Build Release (Kronos + E2E)
+        run: |
+          dotnet restore "Kronos.slnx"
+          dotnet build "Kronos.slnx" -c Release --no-restore
+
+      - name: Run FlaUI login smoke (E2E=Smoke)
+        env:
+          BUILD_CONFIGURATION: Release
+        run: >
+          dotnet test "tests/Kronos.E2E/Kronos.E2E.csproj"
+          -c Release
+          --no-build
+          --filter "E2E=Smoke"
+          --logger "console;verbosity=normal"
+
+      - name: Run FlaUI extended — Πελάτες (E2E=Extended)
+        if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'))
+        env:
+          BUILD_CONFIGURATION: Release
+        run: >
+          dotnet test "tests/Kronos.E2E/Kronos.E2E.csproj"
+          -c Release
+          --no-build
+          --filter "E2E=Extended"
+          --logger "console;verbosity=normal"
+
+  publish-preview:
+    name: Publish preview build
+    needs: [build-test, e2e-ui]
+    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master')
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 9.0.x
+          cache: true
+          cache-dependency-path: |
+            Kronos.slnx
+            **/*.csproj
+
+      - name: Publish self-contained (win-x64)
+        run: >
+          dotnet publish "Kronos.csproj"
+          --configuration Release
+          --runtime win-x64
+          --self-contained true
+          -p:PublishSingleFile=true
+          -p:IncludeNativeLibrariesForSelfExtract=true
+          -o publish/win-x64
+
+      - name: Upload published artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Kronos-win-x64
+          path: publish/win-x64/**
+          retention-days: 30
+
+  release:
+    name: Velopack release package
+    needs: [build-test, e2e-ui]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 9.0.x
+          cache: true
+          cache-dependency-path: |
+            Kronos.slnx
+            **/*.csproj
+
+      - name: Extract version from tag
+        id: version
+        shell: pwsh
+        run: |
+          $tag = "${{ github.ref_name }}"
+          $version = $tag.TrimStart('v')
+          "version=$version" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+
+      - name: Publish self-contained (win-x64)
+        run: >
+          dotnet publish "Kronos.csproj"
+          --configuration Release
+          --runtime win-x64
+          --self-contained true
+          -p:PublishSingleFile=false
+          -o publish/win-x64
+
+      - name: Install Velopack CLI
+        run: dotnet tool install --global vpk
+
+      - name: Package release with Velopack
+        run: >
+          vpk pack
+          -u Kronos
+          -v ${{ steps.version.outputs.version }}
+          -p publish/win-x64
+          -o Releases
+
+      - name: Upload Velopack release artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: velopack-release-${{ steps.version.outputs.version }}
+          path: Releases/**
+          retention-days: 90
+
+      - name: Attach to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            Releases/*.nupkg
+            Releases/*Setup*.exe
+            Releases/RELEASES
+          draft: false
+          prerelease: false
+
+  installer:
+    name: Inno Setup installer
+    needs: [build-test, e2e-ui]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 9.0.x
+          cache: true
+          cache-dependency-path: |
+            Kronos.slnx
+            **/*.csproj
+
+      - name: Extract version from tag
+        id: version
+        shell: pwsh
+        run: |
+          $tag = "${{ github.ref_name }}"
+          $version = $tag.TrimStart('v')
+          "version=$version" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+
+      - name: Publish self-contained (win-x64)
+        run: >
+          dotnet publish "Kronos.csproj"
+          --configuration Release
+          --runtime win-x64
+          --self-contained true
+          -p:PublishSingleFile=false
+          -o publish/win-x64
+
+      - name: Compile Inno Setup installer
+        shell: pwsh
+        run: |
+          $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) {
+            choco install innosetup -y --no-progress
+          }
+          & "$iscc" "/DMyAppVersion=${{ steps.version.outputs.version }}" "installer\Kronos.iss"
+
+      - name: Upload installer artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Kronos-installer-${{ steps.version.outputs.version }}
+          path: dist/installer/*.exe
+          retention-days: 90
+
+      - name: Attach installer to release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/installer/*.exe
+          draft: false
+          prerelease: false
+
+  cli-docker:
+    name: CLI — build & Docker image
+    runs-on: ubuntu-latest
+    needs: [build-test, e2e-ui]
+    if: >
+      github.event_name == 'push' &&
+      (github.ref == 'refs/heads/main' ||
+       github.ref == 'refs/heads/master' ||
+       startsWith(github.ref, 'refs/tags/v'))
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 9.0.x
+          cache: true
+          cache-dependency-path: |
+            Kronos.slnx
+            **/*.csproj
+
+      - name: Build CLI (Linux)
+        run: dotnet build tools/Kronos.Cli/Kronos.Cli.csproj -c Release
+
+      - name: Smoke-test CLI
+        run: |
+          dotnet run --project tools/Kronos.Cli/Kronos.Cli.csproj -c Release -- version
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build Docker image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: tools/Kronos.Cli/Dockerfile
+          push: false
+          load: true
+          tags: kronos:ci
+
+      - name: Smoke-test Docker image
+        run: |
+          docker run --rm kronos:ci version
+          docker run --rm kronos:ci help
